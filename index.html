@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Beyond the Dream Wall: Meeka's Magical Wardrobe</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js 3D WebGL Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- 3D WebGL Stage Canvas -->
+  <canvas id="stage3d"></canvas>
+
+  <!-- Shattering Mirror Overlay -->
+  <div id="mirror-overlay" class="hidden">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polyline points="0,0 45,52 100,12" stroke="rgba(255,255,255,0.85)" stroke-width="0.6" fill="none"/>
+      <polyline points="45,52 18,100" stroke="rgba(255,255,255,0.85)" stroke-width="0.6" fill="none"/>
+      <polyline points="45,52 88,100" stroke="rgba(255,255,255,0.85)" stroke-width="0.6" fill="none"/>
+      <polyline points="45,52 100,64" stroke="rgba(255,255,255,0.7)" stroke-width="0.5" fill="none"/>
+      <polyline points="45,52 0,48" stroke="rgba(255,255,255,0.7)" stroke-width="0.5" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- Top HUD (iPhone & Android Safe-Area Protected) -->
+  <header class="hud-top">
+    <div class="pill" id="hud-cycle">🌙 Cycle 1/13</div>
+    <div class="pill" id="hud-rewinds">🪞 Cracks 0/3</div>
+    <div class="pill" id="hud-shards">💎 Crimson 0/8</div>
+  </header>
+
+  <nav class="hud-actions">
+    <button class="glass-btn mini" onclick="triggerTransform()">✨ Transform</button>
+    <button class="glass-btn mini" onclick="openModal('wardrobe-modal')">👗 Wardrobe</button>
+    <button class="glass-btn mini" onclick="startCleaningMinigame()">🧹 Lance's Trial</button>
+  </nav>
+
+  <!-- Title Screen Overlay -->
+  <section id="title-screen" class="overlay-screen">
+    <div class="glass-card title-box">
+      <p class="subtitle">To You, 2,000 Dream Cycles From Now...</p>
+      <h1>Beyond the Dream Wall</h1>
+      <p class="tagline">Meeka’s Magical Wardrobe • 3D Mobile Edition</p>
+      <button class="glass-btn primary" onclick="startGame()">✨ Enter the Dreamworld</button>
+      <button class="glass-btn" onclick="openModal('wardrobe-modal')">👗 3D Atelier Wardrobe</button>
+      <button class="glass-btn" onclick="startCleaningMinigame()">🧹 Captain Lance's Cleaning Mini-Game</button>
+    </div>
+  </section>
+
+  <!-- Dialogue & Choice Panel -->
+  <main id="dialogue-panel" class="glass-card dialogue-box hidden">
+    <div class="dialogue-header">
+      <span id="speaker-badge" class="speaker">Meeka</span>
+      <span id="chapter-label" class="chapter-tag">Arc 1 • Ch. 1</span>
+    </div>
+    <p id="dialogue-text">Awakening beside Wall Memoria, Meeka's red scarf glows toward a silent golden silhouette in the mist...</p>
+    <div id="choices-container" class="choices"></div>
+  </main>
+
+  <!-- 3D Atelier Wardrobe Modal -->
+  <div id="wardrobe-modal" class="modal hidden">
+    <div class="glass-card modal-content">
+      <div class="modal-header">
+        <h2>👗 3D Atelier Wardrobe</h2>
+        <button class="close-btn" onclick="closeModal('wardrobe-modal')">✕</button>
+      </div>
+      <p class="hint">Drag your finger across the 3D character behind this menu to rotate! Select an outfit to trigger a 3D transformation:</p>
+      <div class="grid-2">
+        <button class="outfit-card active" onclick="equipOutfit('astral', this)">
+          <span class="badge pure">Pure & Dreamy</span>
+          <strong>Dreamworld Astral</strong>
+          <small>Osprey Aqua-Strike</small>
+        </button>
+        <button class="outfit-card" onclick="equipOutfit('wolf', this)">
+          <span class="badge cool">Cool & Fierce</span>
+          <strong>Wolf Lunar-Soul</strong>
+          <small>Silver Moon Wolf</small>
+        </button>
+        <button class="outfit-card" onclick="equipOutfit('tiger', this)">
+          <span class="badge elegant">Elegant & Royal</span>
+          <strong>Tiger Star-Claw</strong>
+          <small>Starlight Tiger</small>
+        </button>
+        <button class="outfit-card" onclick="equipOutfit('wedding', this)">
+          <span class="badge bridal">0-Rewind Secret</span>
+          <strong>True Freedom Bridal</strong>
+          <small>Golden Falcon</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Captain Lance's Cleaning Challenge Mini-Game Modal -->
+  <div id="cleaning-modal" class="modal hidden">
+    <div class="glass-card modal-content">
+      <div class="modal-header">
+        <h2>🧹 Captain Lance's Inspection</h2>
+        <button class="close-btn" onclick="closeModal('cleaning-modal')">✕</button>
+      </div>
+      <p id="lance-quote">"Tch. Wipe every speck of Memory Fog off the Citadel floor before time runs out!"</p>
+      <div class="clean-stats">
+        <span id="clean-timer">⏱️ 12s</span>
+        <span id="clean-count">✨ Cleaned: 0 / 8</span>
+      </div>
+      <div id="clean-arena" class="clean-arena"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
